@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva Clon - Pixel Perfect Final</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="menu-icon">☰</div>
+                <div class="create-btn-container">
+                    <div class="create-btn-icon">+</div>
+                    <span class="create-btn-text">Crear</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-item">🏠<span class="label">Inicio</span></div>
+                    <div class="nav-item">📁<span class="label">Proyectos</span></div>
+                    <div class="nav-item active">🖼️<span class="label">Plantillas</span></div>
+                    <div class="nav-item">👑<span class="label">Marca</span></div>
+                    <div class="nav-item">✨<span class="label">Canva IA</span></div>
+                    <div class="nav-item">...<span class="label">Más</span></div>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="nav-item">🔔<span class="label">Avisos</span></div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=8b3dff&color=fff" alt="User">
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <header class="hero">
+                <div class="top-right-nav"><button class="btn-trial">👑 Iniciar mi prueba por $0 COP</button></div>
+                <h1>¿Qué vamos a diseñar hoy?</h1>
+                <div class="pill-nav">
+                    <button class="pill">📁 Mis diseños</button>
+                    <button class="pill active">📋 Plantillas</button>
+                    <button class="pill">✨ Canva IA</button>
+                </div>
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Busca millones de plantillas">
+                    <span>⚙️</span>
+                </div>
+                <!-- CATEGORÍAS -->
+                <div class="categories-container">
+                    <div class="cat-item">
+                        <div class="circle" style="background: #ff7043;">📽️</div>
+                        <span>Presentación</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #ff4d8d;">❤️</div>
+                        <span>Redes</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #9b51e0;">📹</div>
+                        <span>Video</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #7d2ae8;">🖨️</div>
+                        <span>Imprimir</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #00c4cc;">📄</div>
+                        <span>Doc</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #4caf50;">⬜</div>
+                        <span>Pizarrón</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #2196f3;">📊</div>
+                        <span>Hoja de cálculo</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle" style="background: #3f51b5;">🌐</div>
+                        <span>Sitio web</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle-container">
+                            <span class="badge-new">Nuevo</span>
+                            <div class="circle" style="background: #5c6bc0;">✉️</div>
+                        </div>
+                        <span>Correo electrónico</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle gray-border">🖼️</div>
+                        <span>Fotos</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle gray-border">📐</div>
+                        <span>Personalizar</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle gray-border">☁️</div>
+                        <span>Subir</span>
+                    </div>
+                    <div class="cat-item">
+                        <div class="circle gray-border">...</div>
+                        <span>Más</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. EXPLORAR PLANTILLAS (CON SLIDER) -->
+            <section class="section-container">
+                <h2>Explorar las plantillas</h2>
+                <div class="slider-wrapper">
+                    <button class="slider-btn prev" onclick="moveSlider('left')">❮</button>
+                    <button class="slider-btn next" onclick="moveSlider('right')">❯</button>
+                    
+                    <div class="template-grid" id="templateSlider">
+                        <!-- FILA 1 -->
+                        <div class="temp-card tp-1"><span>Presentación</span><div class="preview-img">📽️</div></div>
+                        <div class="temp-card tp-2"><span>Póster</span><div class="preview-img">🎨</div></div>
+                        <div class="temp-card tp-3"><span>Currículum vitae</span><div class="preview-img">👤</div></div>
+                        <div class="temp-card tp-4"><span>Correo</span><div class="preview-img">✉️</div></div>
+                        <div class="temp-card tp-5"><span>Logo</span><div class="preview-img">🎯</div></div>
+                        <div class="temp-card tp-6"><span>Flyer</span><div class="preview-img">📄</div></div>
+                        <div class="temp-card tp-7"><span>Folleto</span><div class="preview-img">📑</div></div>
+                        <div class="temp-card tp-8"><span>Menú</span><div class="preview-img">🍴</div></div>
+                        <div class="temp-card tp-9"><span>Doc</span><div class="preview-img">📝</div></div>
+                        <div class="temp-card tp-10"><span>Sitio web</span><div class="preview-img">🌐</div></div>
+
+                        <!-- FILA 2 -->
+                        <div class="temp-card tp-11"><span>Post para Instagram</span><div class="preview-img">📸</div></div>
+                        <div class="temp-card tp-12"><span>Instagram Story</span><div class="preview-img">📱</div></div>
+                        <div class="temp-card tp-13"><span>Video</span><div class="preview-img">🎬</div></div>
+                        <div class="temp-card tp-14"><span>Invitación</span><div class="preview-img">💌</div></div>
+                        <div class="temp-card tp-15"><span>Video para dispositivos...</span><div class="preview-img">🤳</div></div>
+                        <div class="temp-card tp-16"><span>Post para Facebook</span><div class="preview-img">👥</div></div>
+                        <div class="temp-card tp-17"><span>Tarjeta de presentación</span><div class="preview-img">💳</div></div>
+                        <div class="temp-card tp-18"><span>Collage de fotos</span><div class="preview-img">🖼️</div></div>
+                        <div class="temp-card tp-19"><span>Pizarrón virtual</span><div class="preview-img">📋</div></div>
+                        <div class="temp-card tp-20"><span>Hoja de cálculo</span><div class="preview-img">📊</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. INSPIRADO EN TUS DISEÑOS (CON DEGRADADOS) -->
+            <section class="section-container">
+                <h2>Inspirado en tus diseños</h2>
+                <div class="grid-inspirado">
+                    <div class="card-large grad-pastel-1"><h3>Estudio Shonos</h3></div>
+                    <div class="card-large grad-pastel-2"><h3>Portafolio Creativo</h3></div>
+                    <div class="card-large grad-pastel-3"><h3>Título de Presentación</h3></div>
+                </div>
+            </section>
+
+            <!-- 3. TENDENCIAS CERCA DE TI -->
+            <section class="section-container">
+                <h2>Tendencias cerca de ti</h2>
+                <div class="grid-tendencias">
+                    <div class="card-trend grad-pastel-4"><h3>Conoce a la persona dueña de mi corazón</h3></div>
+                    <div class="card-trend grad-pastel-5"><h3>Te deseo un día lleno de amor</h3></div>
+                </div>
+            </section>
+
+            <!-- 4. NOVEDADES -->
+            <section class="section-container">
+                <h2>Novedades</h2>
+                <div class="grid-novedades">
+                    <div class="banner-news nav-pink">Crea historias auténticas</div>
+                    <div class="banner-news nav-blue">Disney en tus diseños</div>
+                    <div class="banner-news nav-purple">Agrega melodías</div>
+                </div>
+            </section>
+
+            <!-- 5. MÁS PLANTILLAS (CON DEGRADADOS) -->
+            <section class="section-container">
+                <h2>Más plantillas para ti</h2>
+                <div class="grid-mas-plantillas">
+                    <div class="card-a4 grad-pastel-6"><span>Comida Rápida</span></div>
+                    <div class="card-a4 grad-pastel-7"><span>Currículum Vitae</span></div>
+                    <div class="card-a4 grad-pastel-8"><span>Conservación del Agua</span></div>
+                    <div class="card-a4 grad-pastel-9"><span>Concierto Zepelling</span></div>
+                    <div class="card-a4 grad-pastel-10"><span>Mitología Antigua</span></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function moveSlider(direction) {
+            const slider = document.getElementById('templateSlider');
+            const amount = direction === 'right' ? 400 : -400;
+            slider.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

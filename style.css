@@ -1,0 +1,287 @@
+/* 1. VARIABLES Y RESET */
+:root {
+    --canva-purple: #8b3dff;
+    --text-dark: #0e1217;
+    --text-gray: #6d6e71;
+    --border: #e2e5e9;
+    --bg-hero: linear-gradient(90deg, #dafffb 0%, #e8e6ff 45%, #f4e1ff 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: white; color: var(--text-dark); overflow-x: hidden; }
+
+/* El contenedor principal mantiene el equilibrio matemático entre sidebar y centro */
+.app-container { display: flex; height: 100vh; }
+
+/* 2. SIDEBAR (AGRANDADO SEGÚN TU PETICIÓN) */
+.sidebar { 
+    width: 85px; 
+    height: 100vh; 
+    border-right: 1px solid var(--border); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    padding: 20px 0; 
+    align-items: center; 
+    flex-shrink: 0; /* Evita que la barra se encoja o mueva el centro */
+}
+
+.menu-icon { 
+    font-size: 26px; 
+    margin-bottom: 20px; 
+    cursor: pointer; 
+}
+
+.create-btn-icon { 
+    background: linear-gradient(90deg, #8b3dff, #00c2cb); 
+    color: white; 
+    width: 52px; height: 52px; 
+    border-radius: 14px; 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: 30px; 
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.nav-item { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 14px 0; 
+    cursor: pointer; 
+    color: var(--text-gray); 
+    width: 100%; 
+    font-size: 24px; /* Iconos de la izquierda más grandes */
+}
+
+.nav-item.active { color: var(--canva-purple); font-weight: 700; background: #f2f3f5; }
+
+.nav-item span { 
+    font-size: 12px; 
+    margin-top: 6px; 
+    font-weight: 500;
+}
+
+.user-profile { 
+    width: 42px; height: 42px; 
+    border-radius: 50%; 
+    overflow: hidden; 
+    border: 1px solid var(--border); 
+    margin-top: 15px;
+}
+
+/* 3. MAIN CONTENT (EL CENTRO) */
+.main-content { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+
+/* HERO Y BUSCADOR (TAMAÑOS GRANDES MANTENIDOS) */
+.hero { background: var(--bg-hero); padding: 20px 40px 40px; text-align: center; }
+
+.btn-trial { 
+    background: white; border: none; padding: 12px 20px; border-radius: 8px; 
+    font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    margin-bottom: 20px; float: right; 
+    font-size: 15px; cursor: pointer;
+}
+
+.hero h1 { font-size: 50px; margin: 40px 0 25px; clear: both; font-weight: 700; }
+
+.pill-nav { margin-bottom: 25px; display: flex; justify-content: center; gap: 10px; }
+.pill { 
+    background: rgba(255,255,255,0.6); border: none; padding: 10px 22px; 
+    border-radius: 25px; font-weight: 600; cursor: pointer;
+    font-size: 16px; transition: 0.3s;
+}
+.pill.active { background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+.search-box { 
+    background: white; max-width: 850px; margin: 0 auto 35px; 
+    padding: 18px 30px; border-radius: 50px; display: flex; 
+    align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+}
+.search-box input { flex: 1; border: none; outline: none; padding: 0 15px; font-size: 18px; }
+.search-box span { font-size: 22px; color: var(--text-gray); }
+
+/* CATEGORÍAS */
+.categories-container { display: flex; justify-content: center; gap: 18px; padding: 15px 0; flex-wrap: nowrap; }
+.cat-item { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 95px; cursor: pointer; }
+.circle { 
+    width: 58px; height: 58px; border-radius: 50%; display: flex; 
+    align-items: center; justify-content: center; font-size: 28px; 
+    color: white; transition: 0.2s; 
+}
+.circle.gray-border { background: white; border: 1px solid var(--border); color: var(--text-dark); }
+.cat-item span { font-size: 14px; font-weight: 500; color: var(--text-dark); text-align: center; }
+
+.circle-container { position: relative; }
+.badge-new { 
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%); 
+    background: #8b3dff; color: white; font-size: 11px; font-weight: bold; 
+    padding: 3px 10px; border-radius: 12px; text-transform: uppercase; z-index: 10; 
+}
+
+/* 4. EXPLORAR PLANTILLAS (2 FILAS) */
+.section-container { padding: 35px 45px; }
+.section-container h2 { font-size: 24px; margin-bottom: 22px; font-weight: 700; }
+
+.slider-wrapper { position: relative; display: flex; align-items: center; }
+.template-grid { 
+    display: grid; grid-template-rows: repeat(2, 105px); 
+    grid-auto-flow: column; grid-auto-columns: 240px; 
+    gap: 15px; overflow-x: auto; padding: 10px 5px; 
+    scroll-behavior: smooth; scrollbar-width: none; 
+}
+.template-grid::-webkit-scrollbar { display: none; }
+
+.temp-card { 
+    border-radius: 15px; padding: 15px; position: relative; 
+    cursor: pointer; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+    overflow: hidden; display: flex; justify-content: space-between;
+}
+.temp-card:hover { transform: translateY(-3px); }
+.temp-card span { font-size: 15px; font-weight: 600; color: #0e1217; z-index: 2; position: relative; }
+
+.preview-img { 
+    position: absolute; right: 12px; bottom: -5px; 
+    width: 65px; height: 85px; background: white; 
+    border-radius: 5px; display: flex; align-items: center; 
+    justify-content: center; font-size: 28px; 
+    box-shadow: -5px 5px 15px rgba(0,0,0,0.1); z-index: 1;
+}
+
+.slider-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; background: white; border: 1px solid #ddd; z-index: 20; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.prev { left: -20px; } .next { right: -20px; }
+
+/* 5. PALETA DE COLORES (LOS 20 COLORES COMPLETOS) */
+.tp-1, .grad-pastel-1 { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+.tp-2, .grad-pastel-2 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+.tp-3, .grad-pastel-3 { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+.tp-4, .grad-pastel-4 { background: linear-gradient(135deg, #fff9c4, #fff59d); }
+.tp-5, .grad-pastel-5 { background: linear-gradient(135deg, #ffe0b2, #ffccbc); }
+.tp-6, .grad-pastel-6 { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+.tp-7, .grad-pastel-7 { background: linear-gradient(135deg, #e0f2f1, #b2dfdb); }
+.tp-8, .grad-pastel-8 { background: linear-gradient(135deg, #e0f7fa, #80deea); }
+.tp-9, .grad-pastel-9 { background: linear-gradient(135deg, #ede7f6, #d1c4e9); }
+.tp-10, .grad-pastel-10 { background: linear-gradient(135deg, #fdf2f2, #ffcdd2); }
+.tp-11 { background: linear-gradient(135deg, #fee2e2, #fca5a5); }
+.tp-12 { background: linear-gradient(135deg, #fef3c7, #fcd34d); }
+.tp-13 { background: linear-gradient(135deg, #ecfdf5, #a7f3d0); }
+.tp-14 { background: linear-gradient(135deg, #eff6ff, #bfdbfe); }
+.tp-15 { background: linear-gradient(135deg, #f5f3ff, #ddd6fe); }
+.tp-16 { background: linear-gradient(135deg, #fff1f2, #fecdd3); }
+.tp-17 { background: linear-gradient(135deg, #fafaf9, #e7e5e4); }
+.tp-18 { background: linear-gradient(135deg, #f0fdf4, #bbf7d0); }
+.tp-19 { background: linear-gradient(135deg, #fdf2f8, #fbcfe8); }
+.tp-20 { background: linear-gradient(135deg, #f0f9ff, #bae6fd); }
+
+/* 6. RESTO DE SECCIONES (MANTENIDO) */
+.grid-inspirado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card-large { height: 260px; border-radius: 20px; padding: 35px; cursor: pointer; transition: 0.3s; display: flex; align-items: flex-end; }
+.card-large h3 { font-size: 30px; color: #4c30e0; }
+
+.grid-tendencias { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card-trend { height: 320px; border-radius: 20px; padding: 45px; display: flex; align-items: center; font-size: 26px; cursor: pointer; color: #db2777; font-weight: 700; }
+
+.grid-novedades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.banner-news { height: 190px; border-radius: 15px; padding: 25px; color: white; font-weight: 700; cursor: pointer; font-size: 28px; }
+
+.nav-pink { background: linear-gradient(45deg, #f472b6, #db2777); }
+.nav-blue { background: linear-gradient(45deg, #3b82f6, #1d4ed8); }
+.nav-purple { background: linear-gradient(45deg, #8b5cf6, #6d28d9); }
+
+.grid-mas-plantillas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+.card-a4 { aspect-ratio: 210/297; border-radius: 12px; padding: 25px; cursor: pointer; transition: 0.3s; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: flex-start; }
+.card-a4 span { font-size: 22px; font-weight: 700; color: #555; }
+
+/* --- ADAPTACIÓN PARA CELULAR (RESPONSIVE) --- */
+
+@media (max-width: 768px) {
+    /* 1. La barra lateral pasa a estar abajo (como en la app de Canva) */
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 70px;
+        flex-direction: row;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+        background: white;
+        padding: 5px 10px;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        justify-content: space-around;
+    }
+
+    .sidebar-top, .sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    /* Ocultamos textos de la barra lateral y el botón de crear para ganar espacio */
+    .nav-item span, .menu-icon, .create-btn-container, .sidebar-footer {
+        display: none; 
+    }
+
+    .nav-item {
+        font-size: 28px; /* Iconos grandes para tocar con el dedo */
+        padding: 5px;
+    }
+
+    /* 2. Ajustes del Centro (Hero) */
+    .main-content {
+        padding-bottom: 80px; /* Para que el contenido no quede tapado por la barra de abajo */
+    }
+
+    .hero h1 {
+        font-size: 30px; /* Letras más pequeñas para celular */
+        margin-top: 20px;
+    }
+
+    .search-box {
+        width: 95%;
+        padding: 12px 20px;
+    }
+
+    .search-box input {
+        font-size: 16px;
+    }
+
+    /* 3. Ajuste de las cuadrículas (Grids) */
+    
+    /* Categorías: permitimos que se deslicen de lado a lado con el dedo */
+    .categories-container {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-left: 20px;
+    }
+
+    /* Inspirado en tus diseños: de 3 columnas pasamos a 1 */
+    .grid-inspirado {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tendencias: de 2 columnas pasamos a 1 */
+    .grid-tendencias {
+        grid-template-columns: 1fr;
+    }
+
+    /* Novedades: de 3 columnas pasamos a 1 */
+    .grid-novedades {
+        grid-template-columns: 1fr;
+    }
+
+    /* Más plantillas: de 5 columnas pasamos a 2 */
+    .grid-mas-plantillas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-container {
+        padding: 20px;
+    }
+}
